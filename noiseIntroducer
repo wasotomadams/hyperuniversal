@@ -1,0 +1,14 @@
+import random
+the = input("enter: ")
+val = int(input("randomness value: "))
+new = ""
+for n in the:
+    check = random.randint(1, val)
+    if check == 1:
+        if n == "0":
+            new += "1"
+        else:
+            new += "0"
+    else:
+        new += n
+print(new)
