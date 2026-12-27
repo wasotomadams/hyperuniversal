@@ -1,0 +1,23 @@
+#this is from 89949e, unchanged
+import numpy as np #for complex arrays
+from hilbert import decode #for hilbert
+from PIL import Image #For image creation
+
+#config
+bits=[0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0]
+power_of_4=2 #will be reffered to as n
+output_filename="output.png"
+
+array=np.arange(pow(4, power_of_4)) 
+#creates a array the length of 4^n, filled with numbers from 0 to 4^n-1
+array=decode(array, 2, power_of_4) 
+#transforms every number on that array into 2d coordinates of said number as a position along a hilbert curve
+img=Image.new(mode="RGB", size=(pow(2, power_of_4), pow(2, power_of_4))) 
+#creates a square image the size of 2^n on both axies
+for i in range(len(array)): 
+#for every entry in the array:
+    img.putpixel(array[i], (bits[i]*255, bits[i]*255, bits[i]*255, 255)) 
+    #put pixel on image, black if current bit is 0, white if 1. 2d position determined by array, i is the current bit ordinal number 
+img.save(output_filename, format="PNG") 
+#save image as filename png
+img.show() #show image
