@@ -1,0 +1,18 @@
+import math
+import numpy as np
+from hilbert import decode
+from PIL import Image
+#endless credit to 89949e for this
+
+bits = input("enter: ")
+while len(bits) != 4 ** np.ceil(math.log(len(bits), 4)):
+    bits += "0"
+#print(bits)
+#creates hilbert array (requires input length to be a power of 4 rn)
+array = decode(np.arange(len(bits)), 2, int(math.log(len(bits), 4)))
+
+#new hilbert image - white if 1, black if 0
+curve = Image.new(mode="1", size=(int(math.sqrt(len(bits))), int(math.sqrt(len(bits)))))
+for i in range(len(array)):
+    curve.putpixel(array[i], int(bits[i]) * -1 + 1)
+curve.show()
