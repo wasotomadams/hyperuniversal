@@ -1,0 +1,19 @@
+import numpy as np
+import soundfile as sf
+import librosa as lb
+
+basedata, samplerate = sf.read("c4.mp3")
+dataC4 = np.mean(basedata, axis=1)
+
+#note: dataC4 is 28746 frames (0.65 seconds), wood is 16758, crunch is 20286 but they are padded to fit
+for i in range(478):
+    newdata = lb.effects.pitch_shift(dataC4, sr=samplerate, n_steps=(i - 212), bins_per_octave=53)
+    sf.write("note" + str(i) + ".mp3", newdata, samplerate)
+bonk, samplerate1 = sf.read("woodhit2.mp3")
+bonk = np.mean(bonk, axis=1)
+crunch, samplerate2 = sf.read("chipeat2.mp3")
+crunch = np.mean(crunch, axis=1)
+bonk2 = np.pad(bonk, (0, len(dataC4) - len(bonk)), mode="constant")
+sf.write("notebonk.mp3", bonk2, samplerate)
+crunch2 = np.pad(crunch, (0, len(dataC4) - len(crunch)), mode="constant")
+sf.write("notecrunch.mp3", crunch2, samplerate)
