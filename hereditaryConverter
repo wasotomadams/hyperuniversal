@@ -1,0 +1,86 @@
+def binToList(chars):
+    if isinstance(chars, str):
+        vals = []
+        exp = len(chars) - 1
+        for c in chars:
+            if c == "1":
+                vals.append(exp)
+            exp -= 1
+        return vals 
+    else:
+        return chars
+#a binary string to a list of place values with a 1
+    
+def valsToBins(vals):
+    newVals = []
+    if isinstance(vals, list) == True:
+        for n in vals:
+            if n > 1:
+                result = ""
+                while n > 0:
+                    result = str(n % 2) + result
+                    n //= 2
+                newVals.append(result)
+            else:
+                newVals.append(n)
+        return newVals
+    return vals
+#a list of multiple place values to a list of multiple binary strings
+
+def layer(thing):
+    count = 0
+    for val in thing:
+        if isinstance(thing[count], str):
+            thing[count] = binToList(thing[count])
+            thing[count] = valsToBins(thing[count])
+        count += 1
+    return(thing)
+#given a list of binary strings and integers, 
+#convert each string to a list of binary strings and integers
+
+#example i used: 1100001110001010
+thing = [input("enter: ")]
+
+def nameLater(thing):
+    thing = layer(thing)
+    for val in thing:
+        if isinstance(val, list):
+            nameLater(val)
+    return thing
+#use layer on a list
+#if an element in the new list is a list, layer it again
+print(nameLater(thing))
+
+#print numbers
+def output(thing):
+    final = "2^("
+    for val in thing:
+        if isinstance(val, list):
+            final += output(val)
+        elif val == 1:
+            final += "2 + "
+        elif val == 0:
+            final += "1 + "
+    final = final[:-3]
+    final += ") + "
+    return final
+#for list, print 2^() with values of list, 
+#using recursion if element in list is another list
+
+numbers = output(thing)[6:-5]
+print(numbers)
+
+#print in hyperuniversal :3
+hyperu = ""
+for c in numbers:
+    if c == "2":
+        hyperu += "100010011110"
+    elif c == "^":
+        hyperu += "110000100110010011111100"
+    elif c == "(" or c == ")":
+        hyperu += "111000"
+    elif c == "+":
+        hyperu += "110000111100"
+    elif c == "1":
+        hyperu += "10001110"
+print(hyperu)
