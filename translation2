@@ -1,0 +1,10 @@
+from PIL import Image
+frames = []
+
+for i in range(73):
+    if i < 9:
+        frames.append(Image.open("translationclipslides_page-000" + str(i + 1) + ".jpg"))
+    else:
+        frames.append(Image.open("translationclipslides_page-00" + str(i + 1) + ".jpg"))
+
+frames[0].save("GHtranslationfull.gif", save_all=True, append_images=frames[1:], duration=1000, loop=1)
