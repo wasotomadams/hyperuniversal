@@ -1,0 +1,10 @@
+path = "GHencoded.txt"
+with open(path, "r") as file:
+    input = file.read()
+
+thelist = ""
+for i in range(0, len(input), 9600):
+    thelist += input[i:i+9600] + "\n"
+
+with open("GHtranslationclip.txt", "x") as file:
+    file.write(thelist)
